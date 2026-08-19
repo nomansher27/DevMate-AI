@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>DevMate AI</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    &lt;/&gt;
+                </div>
+
+                <div>
+                    <h2>DevMate AI</h2>
+                    <p>Front-End Assistant</p>
+                </div>
+
+            </div>
+
+            <button
+                class="mobile-close-btn"
+                id="mobileCloseBtn"
+                title="Close sidebar"
+            >
+                ✕
+            </button>
+
+        </div>
+
+
+        <button
+            class="new-chat-btn"
+            id="newChatBtn"
+        >
+            <span>＋</span>
+            New Chat
+        </button>
+
+
+        <!-- CHAT HISTORY -->
+
+        <div class="sidebar-section history-section">
+
+            <div class="section-header">
+
+                <p class="section-title">
+                    CHAT HISTORY
+                </p>
+
+                <button
+                    class="small-action-btn"
+                    id="clearHistoryBtn"
+                    title="Clear all chats"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+
+            <div
+                id="chatHistoryList"
+                class="chat-history-list"
+            >
+
+                <div class="empty-history">
+
+                    <span>💬</span>
+
+                    <p>No saved chats yet</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FRAMEWORKS -->
+
+        <div class="sidebar-section framework-section">
+
+            <p class="section-title">
+                FRAMEWORKS
+            </p>
+
+
+            <button
+                class="framework-btn"
+                data-framework="HTML"
+            >
+                <span class="framework-icon">
+                    &lt;/&gt;
+                </span>
+
+                HTML
+            </button>
+
+
+            <button
+                class="framework-btn"
+                data-framework="CSS"
+            >
+                <span class="framework-icon">
+                    #
+                </span>
+
+                CSS
+            </button>
+
+
+            <button
+                class="framework-btn"
+                data-framework="JavaScript"
+            >
+                <span class="framework-icon">
+                    JS
+                </span>
+
+                JavaScript
+            </button>
+
+
+            <button
+                class="framework-btn"
+                data-framework="Tailwind CSS"
+            >
+                <span class="framework-icon">
+                    TW
+                </span>
+
+                Tailwind CSS
+            </button>
+
+
+            <button
+                class="framework-btn"
+                data-framework="React"
+            >
+                <span class="framework-icon">
+                    ⚛
+                </span>
+
+                React
+            </button>
+
+
+            <button
+                class="framework-btn"
+                data-framework="Express"
+            >
+                <span class="framework-icon">
+                    EX
+                </span>
+
+                Express
+            </button>
+
+        </div>
+
+
+        <div class="sidebar-footer">
+
+            <div class="sidebar-footer-status">
+
+                <span class="online-dot"></span>
+
+                <div>
+                    <strong>DevMate AI</strong>
+                    <p>Ready to code</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    class="mobile-menu-btn"
+                    id="mobileMenuBtn"
+                    title="Open menu"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <h3 id="chatTitle">
+                        DevMate AI
+                    </h3>
+
+                    <p class="chat-subtitle">
+                        Front-End Development Assistant
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+
+                <div class="status">
+                    <span class="online-dot"></span>
+                    AI Online
+                </div>
+
+
+                <button
+                    class="top-action-btn"
+                    id="exportChatBtn"
+                    title="Export current chat"
+                >
+                    Export
+                </button>
+
+
+                <button
+                    class="theme-toggle"
+                    id="themeToggle"
+                    title="Switch theme"
+                >
+                    ☀
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             CHAT AREA
+        ========================== -->
+
+        <section
+            class="welcome"
+            id="chatArea"
+        >
+
+            <!-- WELCOME SCREEN -->
+
+            <div class="welcome-content">
+
+                <div class="ai-icon">
+                    &lt;/&gt;
+                </div>
+
+
+                <h1>
+                    What would you like to build?
+                </h1>
+
+
+                <p class="welcome-description">
+
+                    Generate, explain, debug and improve
+                    professional front-end code with DevMate AI.
+
+                </p>
+
+
+                <!-- QUICK ACTIONS -->
+
+                <div class="quick-actions">
+
+
+                    <button
+                        class="action-card"
+                        data-prompt="Create a modern university landing page using semantic HTML and responsive CSS."
+                    >
+
+                        <div class="card-icon">
+                            &lt;/&gt;
+                        </div>
+
+                        <div>
+
+                            <h3>Build a Website</h3>
+
+                            <p>
+                                Generate a complete responsive interface
+                            </p>
+
+                        </div>
+
+                    </button>
+
+
+                    <button
+                        class="action-card"
+                        data-prompt="Create a modern responsive login page with excellent UI and UX."
+                    >
+
+                        <div class="card-icon">
+                            ◉
+                        </div>
+
+                        <div>
+
+                            <h3>Create UI</h3>
+
+                            <p>
+                                Build polished layouts and components
+                            </p>
+
+                        </div>
+
+                    </button>
+
+
+                    <button
+                        class="action-card"
+                        data-prompt="Explain JavaScript DOM manipulation with a practical example."
+                    >
+
+                        <div class="card-icon">
+                            JS
+                        </div>
+
+                        <div>
+
+                            <h3>Explain Code</h3>
+
+                            <p>
+                                Learn concepts with practical examples
+                            </p>
+
+                        </div>
+
+                    </button>
+
+
+                    <button
+                        class="action-card"
+                        data-prompt="Help me debug my front-end code. Ask me to paste the error and relevant code."
+                    >
+
+                        <div class="card-icon">
+                            ⚙
+                        </div>
+
+                        <div>
+
+                            <h3>Debug Code</h3>
+
+                            <p>
+                                Find errors and suggest clean fixes
+                            </p>
+
+                        </div>
+
+                    </button>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- INPUT AREA -->
+
+            <div class="input-wrapper">
+
+                <div class="chat-input-container">
+
+                    <textarea
+                        id="userInput"
+                        rows="1"
+                        placeholder="Ask DevMate AI to build something..."
+                        autocomplete="off"
+                    ></textarea>
+
+
+                    <button
+                        id="sendBtn"
+                        class="send-btn"
+                        title="Send message"
+                    >
+                        ➤
+                    </button>
+
+                </div>
+
+
+                <p class="input-hint">
+                    Press Enter to send · Shift + Enter for a new line
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =========================
+     LIVE PREVIEW MODAL
+========================== -->
+
+<div
+    class="preview-overlay hidden"
+    id="previewOverlay"
+>
+
+    <div class="preview-modal">
+
+        <div class="preview-header">
+
+            <div>
+
+                <h3>Live Preview</h3>
+
+                <p>
+                    Generated interface preview
+                </p>
+
+            </div>
+
+
+            <div class="preview-actions">
+
+                <button
+                    id="openPreviewTabBtn"
+                    class="preview-action-btn"
+                >
+                    Open New Tab
+                </button>
+
+
+                <button
+                    id="closePreviewBtn"
+                    class="preview-close-btn"
+                >
+                    ✕
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <iframe
+            id="previewFrame"
+            title="DevMate AI Live Preview"
+        ></iframe>
+
+    </div>
+
+</div>
+
+
+
+<!-- MOBILE SIDEBAR OVERLAY -->
+
+<div
+    class="sidebar-overlay hidden"
+    id="sidebarOverlay"
+></div>
+
+
+
+<script
+    src="{{ url_for('static', filename='js/script.js') }}"
+></script>
+
+</body>
+
+</html>
